@@ -71,6 +71,8 @@ By only using `BackgroundTasks` (and not `BackgroundTask`), it's then possible t
 
 It's still possible to use `BackgroundTask` alone in FastAPI, but you have to create the object in your code and return a Starlette `Response` including it.
 
+If you use both mechanisms in the same request, FastAPI merges the tasks added through the injected `BackgroundTasks` with the task in `Response(background=...)`. Tasks added through dependency injection run first, and equivalent tasks are only run once.
+
 You can see more details in [Starlette's official docs for Background Tasks](https://starlette.dev/background/).
 
 ## Caveat { #caveat }
